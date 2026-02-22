@@ -3,6 +3,7 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/kevinzakka/mink/ci.yml?branch=main)](https://github.com/kevinzakka/mink/actions)
 [![Coverage Status](https://coveralls.io/repos/github/kevinzakka/mink/badge.svg)](https://coveralls.io/github/kevinzakka/mink?branch=main)
 [![PyPI version](https://img.shields.io/pypi/v/mink)](https://pypi.org/project/mink/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/mink?color=blue)](https://pypistats.org/packages/mink)
 ![Banner for mink](https://github.com/kevinzakka/mink/blob/assets/banner.png?raw=true)
 
 mink is a library for differential inverse kinematics in Python, based on the [MuJoCo](https://github.com/google-deepmind/mujoco) physics engine.
@@ -13,19 +14,19 @@ Features include:
 * Limits on joint positions and velocities;
 * Collision avoidance between any geom pair;
 * Support for closed-chain kinematics (loop closures) via [equality constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html#coequality);
-* Lie group interface for rigid body transformations.
+* Lie group interface for rigid body transformations, with native C optimization for IK hot paths.
 
 For usage and API reference, see the [documentation](https://kevinzakka.github.io/mink/).
 
 If you use mink in your research, please cite it as follows:
 
 ```bibtex
-@software{Zakka_Mink_Python_inverse_2025,
+@software{Zakka_Mink_Python_inverse_2026,
   author = {Zakka, Kevin},
   title = {{Mink: Python inverse kinematics based on MuJoCo}},
-  year = {2025},
-  month = dec,
-  version = {1.0.0},
+  year = {2026},
+  month = feb,
+  version = {1.1.0},
   url = {https://github.com/kevinzakka/mink},
   license = {Apache-2.0}
 }

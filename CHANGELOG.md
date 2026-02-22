@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] - 2026-02-19
+
+No public API changes — this is a drop-in upgrade.
+
+### Added
+
+- Native C extension (`_lie_ops_c`) for SE3 operations in the IK hot path, with automatic fallback to pure Python.
+  - 8 fused operations (`se3_log`, `se3_rminus`, `se3_inverse_multiply`, `se3_jlog`, `se3_adjoint`, etc.) on raw double arrays, no intermediate Python objects.
+  - `FrameTask`, `RelativeFrameTask`, and `Configuration` pass raw `ndarray[7]` internally for end-to-end native path.
+  - Disable with `MINK_DISABLE_NATIVE=1`.
+- Build backend switched to `scikit-build-core`. C extension is optional for source installs without a compiler.
+
+### Changed
+
+- `CollisionAvoidanceLimit`: pre-allocated scratch buffers, inlined hot loop, removed per-pair `Contact` dataclass. ~12x faster.
+- `Configuration.check_limits`: vectorized using precomputed joint indices and numpy ops.
+
 ## 1.0.0 - 2025-12-19
 
 ### Changed

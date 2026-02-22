@@ -1,10 +1,10 @@
 [build-system]
-requires = ["uv_build>=0.8.19,<0.9.0"]
-build-backend = "uv_build"
+requires = ["scikit-build-core>=0.10", "numpy"]
+build-backend = "scikit_build_core.build"
 
 [project]
 name = "mink"
-version = "1.0.0"
+version = "1.1.0"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 readme = { file = "README.md", content-type = "text/markdown" }
@@ -17,7 +17,6 @@ classifiers = [
     "Framework :: Robot Framework :: Library",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -35,7 +34,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "ipdb>=0.13.13",
-    "pyright>=1.1.407",
+    "pyright>=1.1.408",
     "pytest>=8.4.2",
     "absl-py",
     "coveralls",
@@ -116,3 +115,18 @@ omit = [
     "*exceptions.py",
     "*/contrib/*",
 ]
+
+[tool.scikit-build]
+wheel.packages = ["src/mink"]
+sdist.exclude = ["examples", "benchmarks", "docs", "tests", "typings", "uv.lock"]
+
+[tool.cibuildwheel]
+build-frontend = "build[uv]"
+
+[tool.cibuildwheel.macos]
+archs = ["x86_64", "arm64"]
+
+[[tool.scikit-build.overrides]]
+if.failed = true
+wheel.cmake = false
+wheel.packages = ["src/mink"]
